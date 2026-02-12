@@ -57,3 +57,20 @@ app.get('/', (req, res) => {
 app.listen(process.env.PORT || 3000, () => {
   console.log("Server berjalan...");
 });
+
+app.post('/notification', async (req, res) => {
+  const notification = req.body;
+
+  console.log("Notifikasi dari Midtrans:", notification);
+
+  const status = notification.transaction_status;
+  const orderId = notification.order_id;
+
+  if (status === 'settlement') {
+    console.log(`Pembayaran ${orderId} berhasil`);
+    // Di sini nanti bisa kirim email / proses jasa
+  }
+
+  res.status(200).send("OK");
+});
+
